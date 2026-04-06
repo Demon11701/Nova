@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, TaskEntry } from '../store/db';
+import { db } from '../store/db';
 import { Check, Plus, Circle, Trash2 } from 'lucide-react';
 import styles from './TaskBoard.module.css';
 

@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import styles from './MyWeek.module.css';
 import { usePomodoro } from '../store/PomodoroContext';
 
