@@ -1,0 +1,406 @@
+.container {
+  padding: 24px 24px 100px 24px; /* Padding for bottom nav */
+  display: flex;
+  flex-direction: column;
+  gap: 48px; /* Large space for air */
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.titleBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleBox h1 {
+  font-size: 2rem;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.quickThoughtContainer {
+  margin-top: -12px;
+}
+
+.editorCard {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  /* Use glass panel styles from global css */
+}
+
+.editorHeader {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-dark-brown);
+}
+
+.editorIcon {
+  display: flex;
+  align-items: center;
+  color: var(--accent-warm-brown);
+}
+
+.editorTitle {
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.textarea {
+  width: 100%;
+  min-height: 100px;
+  background: transparent;
+  border: none;
+  resize: none;
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+  outline: none;
+}
+
+.textarea::placeholder {
+  color: rgba(122, 111, 105, 0.5); /* Semi-transparent secondary */
+}
+
+.editorActions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.charCount {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.saveBtn {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-weight: 500;
+  padding: 10px 24px;
+  border-radius: var(--radius-full); /* Pill shape */
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-normal);
+}
+
+.saveBtn:hover {
+  background: white;
+}
+
+.contentGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (min-width: 768px) {
+  .contentGrid {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionIcon {
+  color: var(--accent-warm-brown);
+}
+
+.promptsCard {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.promptLabel {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.promptText {
+  font-size: 1.25rem;
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.promptAction {
+  margin-top: 8px;
+  background: transparent;
+  border: 1px solid var(--accent-warm-brown);
+  color: var(--accent-dark-brown);
+  padding: 10px 24px;
+  border-radius: var(--radius-full); /* Pill box */
+  font-weight: 500;
+  font-size: 0.85rem;
+}
+
+.promptAction:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.newEntryBtn {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.newEntryBtn:hover {
+  background: white;
+}
+
+.entriesList {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.entryCard {
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.entryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.entryTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.entryDate {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.entryPreview {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.entryTags {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tag {
+  font-size: 0.7rem;
+  color: var(--accent-dark-brown);
+  background: rgba(255, 255, 255, 0.6);
+  padding: 4px 12px;
+  border-radius: var(--radius-full); /* Pill shape tag */
+  font-weight: 500;
+}
+
+/* NEW CLASSES ADDED */
+.lockScreen {
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin-top: -80px; /* offset for nav */
+}
+
+.lockBox {
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  max-width: 400px;
+  width: 100%;
+}
+
+.lockIconBox {
+  background: var(--bg-primary);
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+  color: var(--accent-dark-brown);
+  margin-bottom: 8px;
+}
+
+.lockSubtitle {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.pinInput {
+  margin-top: 16px;
+  padding: 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--accent-warm-brown);
+  background: rgba(255, 255, 255, 0.5);
+  text-align: center;
+  font-size: 1.25rem;
+  letter-spacing: 0.5em; /* Space out the dots */
+  width: 200px;
+  color: var(--text-primary);
+  outline: none;
+}
+.pinInput:focus {
+  background: white;
+  border-color: var(--accent-dark-brown);
+}
+
+.columnGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.moodCard {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.moodNameGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+}
+
+.dayNameInput {
+  padding: 12px 16px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255,255,255,0.6);
+  background: rgba(255,255,255,0.4);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--text-primary);
+  outline: none;
+}
+
+.dayNameInput:focus {
+  background: white;
+}
+
+.slidersGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 8px;
+}
+
+.insightsCard {
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insightText {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  font-style: italic;
+}
+
+.insightDisclaimer {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  border-top: 1px solid rgba(255,255,255,0.4);
+  padding-top: 16px;
+  margin-top: 8px;
+}
+
+.promptsScroller {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 12px;
+}
+
+.promptPill {
+  white-space: nowrap;
+  padding: 10px 20px;
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+  color: var(--accent-dark-brown);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border: 1px solid rgba(255,255,255,0.5);
+  box-shadow: var(--shadow-sm);
+}

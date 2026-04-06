@@ -1,0 +1,28 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  /* Background relies on body's mesh gradient */
+}
+
+.mainContent {
+  flex: 1;
+  padding-bottom: 80px; /* Space for bottom nav on mobile */
+  padding-top: 1rem;
+  animation: fadeIn 0.3s ease-out forwards;
+  width: 100%;
+}
+
+/* PC/Tablet layout overrides */
+@media (min-width: 768px) {
+  .layout {
+    flex-direction: row;
+  }
+  
+  .mainContent {
+    padding-bottom: 2rem;
+    padding-left: 260px; /* Leave space for left sidebar */
+    padding-top: 2rem;
+  }
+}

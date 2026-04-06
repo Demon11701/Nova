@@ -1,0 +1,256 @@
+.container {
+  padding: 24px 24px 100px 24px; /* More negative space, padding bot for nav */
+  display: flex;
+  flex-direction: column;
+  gap: 48px; /* Greatly increased gap for air/breathing room */
+}
+
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 40px; /* More negative space */
+}
+
+/* PC override for the grid container */
+@media (min-width: 768px) {
+  .gridContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "motivation motivation"
+      "actions actions"
+      "mood summary";
+    gap: 48px; /* Larger gap on desktop too */
+  }
+  
+  .motivationWidget { grid-area: motivation; }
+  .gridContainer > :nth-child(2) { grid-area: mood; }
+  .gridContainer > :nth-child(3) { grid-area: actions; }
+  .gridContainer > :nth-child(4) { grid-area: summary; }
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px; /* More space */
+}
+
+.greetingBox {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.greeting {
+  font-size: 1.75rem;
+  color: var(--text-primary);
+  line-height: 1.1;
+  font-weight: 500;
+}
+
+.date {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  text-transform: capitalize;
+}
+
+.profilePic {
+  width: 56px; /* slightly larger */
+  height: 56px;
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  box-shadow: var(--shadow-floating);
+  border: 2px solid var(--bg-primary);
+}
+
+.profilePic img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Motivation Widget */
+.motivationWidget {
+  border-radius: var(--radius-lg); /* Ensure all glass uses lg */
+  padding: 32px 24px; /* More breathing room */
+  position: relative;
+  overflow: hidden;
+  /* Glass panel styles applied via component class */
+}
+
+.quoteText {
+  position: relative;
+  font-size: 1.1rem;
+  color: var(--text-primary);
+  font-style: italic;
+  line-height: 1.4;
+  z-index: 1;
+}
+
+/* Sections */
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 24px; /* Doubled gap for air */
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.sectionTitle {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* Mood Tracker */
+.moodContainer {
+  display: flex;
+  gap: 16px; /* More spaced out */
+  overflow-x: auto;
+  padding: 12px 4px 24px 4px; /* Added spacing to show shadows */
+  /* Snapping could be added here */
+}
+
+.moodBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  min-width: 80px; /* Wider for rounder look */
+  padding: 16px 12px;
+  border-radius: var(--radius-full); /* Pill shape! */
+  border: 1px solid transparent;
+  transition: all var(--transition-normal); /* Smoother */
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.moodBtn:hover {
+  transform: translateY(-2px);
+}
+
+.moodBtn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+}
+
+.moodEmoji {
+  font-size: 1.5rem;
+}
+
+.moodLabel {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.moodSelected {
+  background: rgba(255, 255, 255, 0.85);
+  border-color: rgba(255, 255, 255, 1);
+  box-shadow: var(--shadow-floating); /* Floating shadow */
+  transform: translateY(-4px); /* Make it truly float */
+}
+
+.moodSelected .moodLabel {
+  color: var(--accent-dark-brown);
+  font-weight: 600;
+}
+
+/* Actions Grid */
+.actionsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  padding-bottom: 12px;
+}
+
+.actionCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  outline: none;
+  background: transparent;
+  border: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.actionCard:active .actionIcon {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.85); /* Clearly visible active fill */
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.4); /* Pure contour highlight ring */
+}
+
+.actionCard:hover .actionIcon {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-floating);
+  background: rgba(255, 255, 255, 0.65);
+}
+
+.actionIcon {
+  width: 64px; /* Larger targets */
+  height: 64px;
+  border-radius: var(--radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  transition: var(--transition-normal);
+}
+
+/* Color variations for icons */
+.bg-pink { color: var(--accent-soft-pink); }
+.bg-green { color: var(--accent-sage-green); }
+.bg-brown { color: var(--accent-warm-brown); }
+.bg-dark { color: var(--accent-dark-brown); }
+
+.actionLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Task / Summary Card */
+.taskCard {
+  border-radius: var(--radius-lg);
+  padding: 24px;
+}
+
+.taskCardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.taskCardHeader h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.taskTag {
+  background-color: var(--bg-secondary);
+  color: var(--text-secondary);
+  font-size: 0.65rem;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+}
+
+.taskDesc {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.summarySection {
+  margin-bottom: 20px;
+}

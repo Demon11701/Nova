@@ -1,0 +1,76 @@
+import { Play, Pause, RotateCcw, Brain, Coffee, Wind } from 'lucide-react';
+import styles from './PomodoroTimer.module.css';
+import { usePomodoro } from '../store/PomodoroContext';
+
+export function PomodoroTimer() {
+  const { mode, timeLeft, isActive, start, pause, reset, setMode } = usePomodoro();
+
+  const minutes = Math.floor(timeLeft / 60);
+  const seconds = timeLeft % 60;
+  
+  const maxTime = mode === 'focus' ? 25*60 : mode === 'shortBreak' ? 5*60 : 15*60;
+  const percentage = maxTime === 0 ? 0 : (timeLeft / maxTime) * 100;
+  const circumference = 2 * Math.PI * 120;
+  const strokeDashoffset = circumference - (percentage / 100) * circumference;
+
+  return (
+    <div className={`glass-panel ${styles.container}`}>
+      <div className={styles.header}>
+        <div className={styles.modeTabs}>
+          <button 
+            className={`${styles.tab} ${mode === 'focus' ? styles.activeTab : ''}`}
+            onClick={() => setMode('focus')}
+          >
+            <Brain size={16} /> Focus
+          </button>
+          <button 
+            className={`${styles.tab} ${mode === 'shortBreak' ? styles.activeTab : ''}`}
+            onClick={() => setMode('shortBreak')}
+          >
+            <Coffee size={16} /> Short
+          </button>
+          <button 
+            className={`${styles.tab} ${mode === 'longBreak' ? styles.activeTab : ''}`}
+            onClick={() => setMode('longBreak')}
+          >
+            <Wind size={16} /> Long
+          </button>
+        </div>
+      </div>
+
+      <div className={styles.timerCircle}>
+        <div className={styles.timeDisplay}>
+          {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
+        </div>
+        
+        <svg width="280" height="280" className={styles.svg}>
+          <circle 
+            r="120" cx="140" cy="140" 
+            className={styles.bgCircle} 
+          />
+          <circle 
+            r="120" cx="140" cy="140" 
+            className={`${styles.progressCircle} ${styles[mode]}`}
+            strokeDasharray={circumference}
+            strokeDashoffset={strokeDashoffset}
+          />
+        </svg>
+      </div>
+
+      <div className={styles.controls}>
+        {!isActive ? (
+          <button className={`${styles.btn} ${styles.startBtn} hover-lift`} onClick={start}>
+            <Play size={24} fill="currentColor" />
+          </button>
+        ) : (
+          <button className={`${styles.btn} ${styles.pauseBtn} hover-lift`} onClick={pause}>
+            <Pause size={24} fill="currentColor" />
+          </button>
+        )}
+        <button className={`${styles.btn} ${styles.resetBtn} hover-lift`} onClick={reset}>
+           <RotateCcw size={20} />
+        </button>
+      </div>
+    </div>
+  );
+}

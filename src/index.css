@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Outfit:wght@100..900&display=swap');
+
+:root {
+  /* Vanilla CSS Design System for Soft Vintage / Cafe Girl Vibe */
+  
+  /* Core Colors */
+  --bg-primary: #FDFBF7; /* Off-white, creamy */
+  --bg-secondary: #F6F3EB; /* Light latte */
+  --bg-tertiary: #EBE5D9; /* slightly darker beige */
+  
+  /* Accent Colors */
+  --accent-soft-pink: #F3D8D6;
+  --accent-sage-green: #D1D9D1;
+  --accent-warm-brown: #C1A594;
+  --accent-dark-brown: #5C4A43;
+
+  /* Text Colors */
+  --text-primary: #3D332D; /* Very dark brown, instead of black for softness */
+  --text-secondary: #7A6F69; /* Muted brown-grey */
+  --text-on-dark: #FDFBF7;
+
+  /* Typography */
+  --font-sans: 'Outfit', sans-serif; /* Clean geometric sans-serif */
+  --font-serif: 'Lora', serif;
+
+  /* Shadows for a modern premium feel (Extremely soft and extended) */
+  --shadow-sm: 0 4px 20px rgba(92, 74, 67, 0.03);
+  --shadow-md: 0 12px 32px rgba(92, 74, 67, 0.05);
+  --shadow-lg: 0 24px 64px rgba(92, 74, 67, 0.06);
+  --shadow-floating: 0 20px 48px rgba(92, 74, 67, 0.08), 0 1px 3px rgba(255,255,255,0.4) inset;
+  
+  /* Border Radius */
+  --radius-sm: 16px;
+  --radius-md: 24px;
+  --radius-lg: 32px;
+  --radius-full: 9999px; /* Pill shape */
+
+  /* Transitions */
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Resets & Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Animations & Keyframes */
+@keyframes mesh {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+body {
+  font-family: var(--font-sans);
+  /* A soft, animated mesh gradient for the Apple glass effect to stand out against */
+  background: linear-gradient(120deg, var(--bg-primary), var(--bg-secondary), var(--accent-sage-green), var(--accent-soft-pink));
+  background-size: 300% 300%;
+  animation: mesh 20s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  color: var(--text-primary);
+  line-height: 1.5;
+  min-height: 100vh;
+  /* Smooth scrolling */
+  scroll-behavior: smooth;
+  /* Disable pull to refresh on mobile for app feel */
+  overscroll-behavior-y: none;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.serif-text {
+  font-family: var(--font-serif);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Utilities */
+.app-container {
+  width: 100%;
+  max-width: 100vw;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Floating Glassmorphism utility classes */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.glass-panel-darker {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(40px);
+  -webkit-backdrop-filter: blur(40px);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: var(--shadow-floating);
+  border-radius: var(--radius-lg);
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.glass-panel:hover, .glass-panel-darker:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-floating);
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-normal) forwards;
+}
+
+.animate-delay-100 { animation-delay: 100ms; }
+.animate-delay-200 { animation-delay: 200ms; }
+.animate-delay-300 { animation-delay: 300ms; }
+
+/* Micro-interactions */
+.hover-lift {
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.hover-lift:active, 
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}

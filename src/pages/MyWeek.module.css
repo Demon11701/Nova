@@ -1,0 +1,43 @@
+.container {
+  padding: 24px 24px 100px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  transition: all var(--transition-normal);
+  min-height: 100vh;
+}
+
+.focusMode {
+  /* Minimalist aesthetic when timer is running */
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity 0.5s ease;
+}
+
+.focusMode .header {
+  opacity: 0.15; /* Hide distractors */
+  pointer-events: none;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.gridContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+@media (min-width: 768px) {
+  .gridContainer {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 48px;
+  }
+}

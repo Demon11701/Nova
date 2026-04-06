@@ -1,0 +1,122 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px;
+  gap: 32px;
+  border-radius: var(--radius-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.modeTabs {
+  display: flex;
+  gap: 8px;
+  background: var(--bg-secondary);
+  padding: 6px;
+  border-radius: var(--radius-full);
+}
+
+.tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: all var(--transition-normal);
+}
+
+.activeTab {
+  background: white;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.timerCircle {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 280px;
+  height: 280px;
+}
+
+.timeDisplay {
+  position: absolute;
+  font-size: 4.5rem;
+  font-weight: 600;
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  letter-spacing: -0.05em;
+  z-index: 10;
+}
+
+.svg {
+  transform: rotate(-90deg);
+  position: absolute;
+}
+
+.bgCircle {
+  fill: transparent;
+  stroke: var(--bg-secondary);
+  stroke-width: 8;
+}
+
+.progressCircle {
+  fill: transparent;
+  stroke-width: 14;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear, stroke 0.5s ease;
+}
+
+/* Colors for semantic states */
+.focus { stroke: var(--accent-warm-brown); }
+.shortBreak { stroke: var(--accent-sage-green); }
+.longBreak { stroke: var(--accent-soft-pink); }
+
+.controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: var(--radius-full);
+  transition: all var(--transition-normal);
+}
+
+.startBtn, .pauseBtn {
+  width: 64px;
+  height: 64px;
+  background: var(--text-primary);
+  color: var(--bg-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.pauseBtn {
+  background: var(--accent-warm-brown);
+}
+
+.resetBtn {
+  width: 48px;
+  height: 48px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+}
+
+.resetBtn:hover {
+  background: rgba(255,255,255,1);
+  color: var(--text-primary);
+}
