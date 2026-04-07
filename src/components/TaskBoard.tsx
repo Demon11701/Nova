@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../store/db';
-import { Check, Plus, Circle, Trash2 } from 'lucide-react';
+import { Check, Plus, Circle, Trash2, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import confetti from 'canvas-confetti';
 import styles from './TaskBoard.module.css';
 
 type Priority = 'Urgente' | 'Chill' | 'Para mañana';
@@ -39,7 +40,17 @@ export function TaskBoard() {
   };
 
   const toggleTask = async (id: number, currentStatus: boolean) => {
-    await db.tasks.update(id, { isCompleted: !currentStatus });
+    const newStatus = !currentStatus;
+    await db.tasks.update(id, { isCompleted: newStatus });
+    
+    if (newStatus) {
+      confetti({
+        particleCount: 100,
+        spread: 70,
+        origin: { y: 0.6 },
+        colors: ['#FFD1DC', '#B19CD9', '#AEC6CF', '#FFB347']
+      });
+    }
   };
 
   const deleteTask = async (id: number) => {
@@ -49,6 +60,9 @@ export function TaskBoard() {
   const pendingTasks = tasks.filter(t => !t.isCompleted);
   const completedTasks = tasks.filter(t => t.isCompleted);
 
+  const stickers = ['✨', '🌸', '🎀', '🧸', '🍭', '👒', '🎐', '🍰', '🦢', '☁️'];
+  const unlockedStickers = stickers.slice(0, Math.min(completedTasks.length, stickers.length));
+
   return (
     <div className={`glass-panel-darker ${styles.container}`}>
       <div className={styles.header}>
@@ -57,9 +71,25 @@ export function TaskBoard() {
           className={styles.addTrigger}
           onClick={() => setIsAdding(!isAdding)}
         >
-          <Plus size={20} />
+          {isAdding ? <X size={20} /> : <Plus size={20} />}
         </button>
       </div>
+
+      {unlockedStickers.length > 0 && (
+        <div className={styles.stickersContainer}>
+          <p className={styles.stickersLabel}>Tu progreso: Stickers desbloqueados</p>
+          {unlockedStickers.map((s, i) => (
+            <motion.span 
+              key={i} 
+              initial={{ scale: 0, rotate: -20 }}
+              animate={{ scale: 1, rotate: 0 }}
+              className={styles.sticker}
+            >
+              {s}
+            </motion.span>
+          ))}
+        </div>
+      )}
       
       <AnimatePresence>
         {isAdding && (
@@ -179,3 +209,4 @@ export function TaskBoard() {
     </div>
   );
 }
+

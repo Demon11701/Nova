@@ -2,12 +2,24 @@
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background: rgba(255, 255, 255, 0.4);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
+  position: relative;
+}
+
+.container::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 15px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
 }
 
 .header {
@@ -124,18 +136,15 @@
   color: var(--text-secondary);
 }
 
-.urgent .iconWrapper {
-  background: var(--accent-soft-pink);
-  color: #D64545;
-}
-
 .urgent {
-  border-color: rgba(214, 69, 69, 0.2);
+  background: var(--accent-soft-pink);
+  border: 1px solid rgba(214, 69, 69, 0.3);
+  box-shadow: 2px 2px 0px rgba(214, 69, 69, 0.1);
 }
 
 .urgent .itemTitle {
   color: #D64545;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .content {
@@ -171,6 +180,13 @@
 .urgent .daysBadge {
   background: #D64545;
   color: white;
+  animation: pulseShrink 2s infinite ease-in-out;
+}
+
+@keyframes pulseShrink {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
 }
 
 .delete {

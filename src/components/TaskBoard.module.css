@@ -13,8 +13,17 @@
 
 .sectionTitle {
   font-family: var(--font-serif);
-  font-size: 1.5rem;
+  font-size: 1.8rem;
   color: var(--text-primary);
+  letter-spacing: -0.02em;
+  position: relative;
+}
+
+.sectionTitle::after {
+  content: '🖋️';
+  font-size: 1rem;
+  margin-left: 8px;
+  opacity: 0.6;
 }
 
 .addTrigger {
@@ -109,11 +118,13 @@
   display: flex;
   gap: 16px;
   align-items: flex-start;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.5);
-  border-radius: var(--radius-md);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  border: 1px dashed rgba(0, 0, 0, 0.1);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.05);
   transition: all var(--transition-normal);
+  position: relative;
 }
 
 .taskItem:hover {
@@ -207,4 +218,37 @@
 
 .checkIcon {
   color: var(--accent-sage-green);
+}
+
+.stickersContainer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  min-height: 48px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sticker {
+  font-size: 1.4rem;
+  filter: drop-shadow(1px 1px 0px rgba(0,0,0,0.1));
+  animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+  0% { transform: scale(0); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.stickersLabel {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  width: 100%;
+  margin-bottom: 4px;
 }

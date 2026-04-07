@@ -56,10 +56,12 @@
 }
 
 .focusMode {
-  padding-top: 10vh;
+  padding-top: 0;
+  height: 100vh;
   justify-content: center;
   align-items: center;
-  background: var(--bg-primary); /* Cleaner background for focus */
+  background: #fdfaf7; /* Soft paper color for focus */
+  transition: background 1.5s ease;
 }
 
 .focusMode .gridContainer {
@@ -70,6 +72,14 @@
 }
 
 .focusMode .timerSection {
-  transform: scale(1.2);
-  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: scale(1.1);
+  transition: all 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: none;
+  background: transparent;
+}
+
+.focusMode .timerSection > div {
+  border: none;
+  box-shadow: none;
+  background: transparent;
 }

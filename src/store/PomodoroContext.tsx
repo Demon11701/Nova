@@ -9,6 +9,8 @@ const MODE_TIMES: Record<Mode, number> = {
   longBreak: 15 * 60,
 };
 
+const STORAGE_KEY = 'pomodoro_state';
+
 interface PomodoroState {
   mode: Mode;
   timeLeft: number;
@@ -24,11 +26,35 @@ interface PomodoroState {
 const PomodoroContext = createContext<PomodoroState | undefined>(undefined);
 
 export function PomodoroProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setModeState] = useState<Mode>('focus');
-  const [timeLeft, setTimeLeft] = useState(MODE_TIMES['focus']);
-  const [isActive, setIsActive] = useState(false);
+  // Try to load initial state from localStorage
+  const getInitialState = () => {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      const { mode, endTime, isActive } = JSON.parse(saved);
+      const now = Date.now();
+      if (isActive && endTime > now) {
+        return { mode, timeLeft: Math.round((endTime - now) / 1000), isActive, endTime };
+      }
+      return { mode, timeLeft: MODE_TIMES[mode as Mode], isActive: false, endTime: null };
+    }
+    return { mode: 'focus' as Mode, timeLeft: MODE_TIMES['focus'], isActive: false, endTime: null };
+  };
+
+  const initial = getInitialState();
+  const [mode, setModeState] = useState<Mode>(initial.mode);
+  const [timeLeft, setTimeLeft] = useState(initial.timeLeft);
+  const [isActive, setIsActive] = useState(initial.isActive);
   const [notification, setNotification] = useState<string | null>(null);
-  const endTimeRef = useRef<number | null>(null);
+  const endTimeRef = useRef<number | null>(initial.endTime);
+
+  // Persistence effect
+  useEffect(() => {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      mode,
+      endTime: endTimeRef.current,
+      isActive
+    }));
+  }, [mode, isActive, timeLeft]);
 
   useEffect(() => {
     let interval: number;
@@ -58,7 +84,7 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
     }
 
     return () => clearInterval(interval);
-  }, [isActive, timeLeft, mode]);
+  }, [isActive, mode]);
 
   const triggerNotification = () => {
     let msg = "You did it, gorgeous. Take a breath ☁️";
@@ -79,8 +105,15 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  const start = () => setIsActive(true);
-  const pause = () => setIsActive(false);
+  const start = () => {
+    endTimeRef.current = Date.now() + timeLeft * 1000;
+    setIsActive(true);
+  };
+
+  const pause = () => {
+    setIsActive(false);
+    endTimeRef.current = null;
+  };
   
   const reset = () => {
     setIsActive(false);
@@ -112,3 +145,4 @@ export function usePomodoro() {
   if (!context) throw new Error('usePomodoro must be used within PomodoroProvider');
   return context;
 }
+

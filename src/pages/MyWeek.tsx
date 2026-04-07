@@ -16,7 +16,7 @@ export function MyWeek() {
           <motion.header 
             initial={{ opacity: 1, y: 0 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
+            exit={{ opacity: 0, y: -40 }}
             className={styles.header}
           >
             <h1 className="serif-text">My Week</h1>
@@ -26,33 +26,35 @@ export function MyWeek() {
       </AnimatePresence>
 
       <div className={styles.gridContainer}>
-        <div className={styles.timerSection}>
+        <motion.div 
+          layout
+          className={styles.timerSection}
+          transition={{ duration: 0.8, ease: "easeInOut" }}
+        >
           <PomodoroTimer />
-        </div>
+        </motion.div>
 
         <AnimatePresence>
           {!isFocusMode && (
-            <motion.div 
-              initial={{ opacity: 1, scale: 1 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className={styles.tasksSection}
-            >
-              <TaskBoard />
-            </motion.div>
-          )}
-        </AnimatePresence>
+            <>
+              <motion.div 
+                initial={{ opacity: 1, x: 0 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 40 }}
+                className={styles.tasksSection}
+              >
+                <TaskBoard />
+              </motion.div>
 
-        <AnimatePresence>
-          {!isFocusMode && (
-            <motion.div 
-              initial={{ opacity: 1, scale: 1 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className={styles.deadlinesSection}
-            >
-              <DeadlineList />
-            </motion.div>
+              <motion.div 
+                initial={{ opacity: 1, x: 0 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: 40 }}
+                className={styles.deadlinesSection}
+              >
+                <DeadlineList />
+              </motion.div>
+            </>
           )}
         </AnimatePresence>
       </div>

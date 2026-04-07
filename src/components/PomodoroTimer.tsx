@@ -15,7 +15,7 @@ export function PomodoroTimer() {
   const strokeDashoffset = circumference - (percentage / 100) * circumference;
 
   return (
-    <div className={`glass-panel ${styles.container}`}>
+    <div className={`glass-panel ${styles.container} ${isActive ? styles.isActive : ''}`}>
       <div className={styles.header}>
         <div className={styles.modeTabs}>
           <button 
@@ -40,6 +40,7 @@ export function PomodoroTimer() {
       </div>
 
       <div className={styles.timerCircle}>
+        <div className={styles.pulseBg} />
         <motion.div 
           key={timeLeft}
           initial={{ scale: 0.9, opacity: 0.8 }}
