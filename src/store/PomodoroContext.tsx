@@ -13,10 +13,12 @@ interface PomodoroState {
   mode: Mode;
   timeLeft: number;
   isActive: boolean;
+  notification: string | null;
   start: () => void;
   pause: () => void;
   reset: () => void;
   setMode: (m: Exclude<Mode, 'idle'>) => void;
+  clearNotification: () => void;
 }
 
 const PomodoroContext = createContext<PomodoroState | undefined>(undefined);
@@ -25,6 +27,7 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
   const [mode, setModeState] = useState<Mode>('focus');
   const [timeLeft, setTimeLeft] = useState(MODE_TIMES['focus']);
   const [isActive, setIsActive] = useState(false);
+  const [notification, setNotification] = useState<string | null>(null);
   const endTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -65,9 +68,9 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
 
     if ('Notification' in window && Notification.permission === 'granted') {
       new Notification("My Week", { body: msg });
-    } else {
-      alert(msg);
     }
+    
+    setNotification(msg);
   };
 
   useEffect(() => {
@@ -92,8 +95,13 @@ export function PomodoroProvider({ children }: { children: React.ReactNode }) {
     setTimeLeft(MODE_TIMES[m]);
   };
 
+  const clearNotification = () => setNotification(null);
+
   return (
-    <PomodoroContext.Provider value={{ mode, timeLeft, isActive, start, pause, reset, setMode }}>
+    <PomodoroContext.Provider value={{ 
+      mode, timeLeft, isActive, notification, 
+      start, pause, reset, setMode, clearNotification 
+    }}>
       {children}
     </PomodoroContext.Provider>
   );

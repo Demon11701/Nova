@@ -1,9 +1,10 @@
-import { Play, Pause, RotateCcw, Brain, Coffee, Wind } from 'lucide-react';
+import { Play, Pause, RotateCcw, Brain, Coffee, Wind, X } from 'lucide-react';
+import { motion, AnimatePresence } from 'framer-motion';
 import styles from './PomodoroTimer.module.css';
 import { usePomodoro } from '../store/PomodoroContext';
 
 export function PomodoroTimer() {
-  const { mode, timeLeft, isActive, start, pause, reset, setMode } = usePomodoro();
+  const { mode, timeLeft, isActive, notification, start, pause, reset, setMode, clearNotification } = usePomodoro();
 
   const minutes = Math.floor(timeLeft / 60);
   const seconds = timeLeft % 60;
@@ -39,38 +40,78 @@ export function PomodoroTimer() {
       </div>
 
       <div className={styles.timerCircle}>
-        <div className={styles.timeDisplay}>
+        <motion.div 
+          key={timeLeft}
+          initial={{ scale: 0.9, opacity: 0.8 }}
+          animate={{ scale: 1, opacity: 1 }}
+          className={styles.timeDisplay}
+        >
           {String(minutes).padStart(2, '0')}:{String(seconds).padStart(2, '0')}
-        </div>
+        </motion.div>
         
         <svg width="280" height="280" className={styles.svg}>
           <circle 
             r="120" cx="140" cy="140" 
             className={styles.bgCircle} 
           />
-          <circle 
+          <motion.circle 
             r="120" cx="140" cy="140" 
             className={`${styles.progressCircle} ${styles[mode]}`}
             strokeDasharray={circumference}
-            strokeDashoffset={strokeDashoffset}
+            initial={{ strokeDashoffset: circumference }}
+            animate={{ strokeDashoffset: strokeDashoffset }}
+            transition={{ duration: 1, ease: "linear" }}
           />
         </svg>
       </div>
 
       <div className={styles.controls}>
-        {!isActive ? (
-          <button className={`${styles.btn} ${styles.startBtn} hover-lift`} onClick={start}>
-            <Play size={24} fill="currentColor" />
-          </button>
-        ) : (
-          <button className={`${styles.btn} ${styles.pauseBtn} hover-lift`} onClick={pause}>
-            <Pause size={24} fill="currentColor" />
-          </button>
-        )}
+        <AnimatePresence mode="wait">
+          {!isActive ? (
+            <motion.button 
+              key="play"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              className={`${styles.btn} ${styles.startBtn} hover-lift`} 
+              onClick={start}
+            >
+              <Play size={24} fill="currentColor" />
+            </motion.button>
+          ) : (
+            <motion.button 
+              key="pause"
+              initial={{ scale: 0.8, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.8, opacity: 0 }}
+              className={`${styles.btn} ${styles.pauseBtn} hover-lift`} 
+              onClick={pause}
+            >
+              <Pause size={24} fill="currentColor" />
+            </motion.button>
+          )}
+        </AnimatePresence>
+        
         <button className={`${styles.btn} ${styles.resetBtn} hover-lift`} onClick={reset}>
            <RotateCcw size={20} />
         </button>
       </div>
+
+      <AnimatePresence>
+        {notification && (
+          <motion.div 
+            initial={{ y: 20, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: 20, opacity: 0 }}
+            className={styles.notificationToast}
+          >
+            <p>{notification}</p>
+            <button onClick={clearNotification} className={styles.closeToast}>
+              <X size={14} />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

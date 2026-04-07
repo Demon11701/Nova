@@ -25,6 +25,7 @@ export interface TaskEntry {
   id?: number;
   timestamp: number;
   title: string;
+  description?: string;
   priority: 'Urgente' | 'Chill' | 'Para mañana';
   isCompleted: boolean;
 }

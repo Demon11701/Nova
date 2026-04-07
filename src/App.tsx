@@ -21,7 +21,7 @@ function App() {
         </Layout>
       </Router>
     </PomodoroProvider>
-  );
+  );|
 }
 
 export default App;

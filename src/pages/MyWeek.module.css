@@ -1,43 +1,75 @@
 .container {
-  padding: 24px 24px 100px 24px;
+  min-height: calc(100vh - 80px); /* Space for bottom nav */
+  padding: 40px 24px 100px;
   display: flex;
   flex-direction: column;
-  gap: 48px;
-  transition: all var(--transition-normal);
-  min-height: 100vh;
-}
-
-.focusMode {
-  /* Minimalist aesthetic when timer is running */
+  gap: 32px;
+  max-width: 1200px;
+  margin: 0 auto;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .header {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  transition: opacity 0.5s ease;
+  text-align: center;
 }
 
-.focusMode .header {
-  opacity: 0.15; /* Hide distractors */
-  pointer-events: none;
+.header h1 {
+  font-size: 2.5rem;
+  color: var(--text-primary);
+  margin-bottom: 8px;
 }
 
 .subtitle {
-  font-size: 0.9rem;
+  font-size: 1rem;
   color: var(--text-secondary);
+  font-style: italic;
+  opacity: 0.8;
 }
 
 .gridContainer {
-  display: flex;
-  flex-direction: column;
-  gap: 48px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .gridContainer {
-    display: grid;
-    grid-template-columns: 1fr 2fr;
-    gap: 48px;
+    grid-template-columns: 400px 1fr;
+    grid-template-rows: auto auto;
   }
+
+  .timerSection {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .tasksSection {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .deadlinesSection {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}
+
+.focusMode {
+  padding-top: 10vh;
+  justify-content: center;
+  align-items: center;
+  background: var(--bg-primary); /* Cleaner background for focus */
+}
+
+.focusMode .gridContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.focusMode .timerSection {
+  transform: scale(1.2);
+  transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
 }
