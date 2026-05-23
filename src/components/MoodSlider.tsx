@@ -24,6 +24,7 @@ export function MoodSlider({ label, value, emojiArray, onChange }: MoodSliderPro
         value={value} 
         onChange={(e) => onChange(Number(e.target.value))}
         className={styles.slider}
+        style={{ '--fill': `${((value - 1) / 4) * 100}%` } as React.CSSProperties}
       />
       <div className={styles.ticks}>
         <span>1</span>

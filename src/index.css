@@ -161,3 +161,22 @@ button {
   -ms-overflow-style: none;  /* IE and Edge */
   scrollbar-width: none;  /* Firefox */
 }
+
+/* Global text selection color — vintage rose */
+::selection {
+  background: rgba(243, 216, 214, 0.7);
+  color: var(--accent-dark-brown);
+}
+
+/* Global input/textarea base — unified look */
+input, textarea, select {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+}
+
+/* Global focus visible ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-warm-brown);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

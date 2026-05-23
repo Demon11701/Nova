@@ -12,13 +12,13 @@ export interface JournalEntry {
 export interface MoodEntry {
   id?: number;
   timestamp: number;
-  date: string;       // e.g. "Lunes, 12 de Abril"
-  dayName: string;    // e.g. "Día raro", "Glow up"
-  energy: number;     // 1 to 5
-  anxiety: number;    // 1 to 5
-  selfEsteem: number; // 1 to 5
-  motivation: number; // 1 to 5
-  sociability: number;// 1 to 5
+  date: string;
+  dayName: string;
+  energy: number;
+  anxiety: number;
+  selfEsteem: number;
+  motivation: number;
+  sociability: number;
 }
 
 export interface TaskEntry {
@@ -37,11 +37,51 @@ export interface DeadlineEntry {
   dueDate: string;
 }
 
+export interface QuickMoodEntry {
+  id?: number;
+  timestamp: number;
+  date: string;   // 'YYYY-MM-DD' for easy daily lookup
+  moodId: string; // '1'-'5'
+  emoji: string;
+  label: string;
+}
+
+export interface CustomLetter {
+  id?: number;
+  timestamp: number;
+  mood: string;
+  emoji: string;
+  title: string;
+  content: string;
+  bgColor: string;
+}
+
+export interface CustomRoutine {
+  id?: number;
+  period: 'am' | 'pm';
+  label: string;
+  desc: string;
+  emoji: string;
+}
+
+export interface MemoryEntry {
+  id?: number;
+  timestamp: number;
+  imageUrl: string;
+  caption: string;
+  date: string;
+  sticker: string;
+}
+
 class WellnessDB extends Dexie {
   journalEntries!: EntityTable<JournalEntry, 'id'>;
   moodEntries!: EntityTable<MoodEntry, 'id'>;
   tasks!: EntityTable<TaskEntry, 'id'>;
   deadlines!: EntityTable<DeadlineEntry, 'id'>;
+  quickMoodEntries!: EntityTable<QuickMoodEntry, 'id'>;
+  customLetters!: EntityTable<CustomLetter, 'id'>;
+  customRoutines!: EntityTable<CustomRoutine, 'id'>;
+  memories!: EntityTable<MemoryEntry, 'id'>;
 
   constructor() {
     super('WellnessDB');
@@ -53,7 +93,19 @@ class WellnessDB extends Dexie {
       tasks: '++id, timestamp, priority, isCompleted',
       deadlines: '++id, timestamp, dueDate'
     });
+    this.version(3).stores({
+      quickMoodEntries: '++id, timestamp, date',
+      customLetters: '++id, timestamp'
+    });
+    this.version(4).stores({
+      customRoutines: '++id, period'
+    });
+    this.version(5).stores({
+      memories: '++id, timestamp'
+    });
   }
 }
 
 export const db = new WellnessDB();
+
+

@@ -2,9 +2,10 @@ import { useState, useRef } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db } from '../store/db';
 import { getWeeklyInsights } from '../services/patternEngine';
+import { MoodHistoryChart } from '../components/MoodHistoryChart';
 import styles from './MyMind.module.css';
 import { MoodSlider } from '../components/MoodSlider';
-import { Lock, Unlock, Feather, BookOpen, Star, BarChart2 } from 'lucide-react';
+import { Lock, Unlock, Feather, BookOpen, Star, BarChart2, Trash2, TrendingUp } from 'lucide-react';
 
 export function MyMind() {
   // --- Security State ---
@@ -36,16 +37,19 @@ export function MyMind() {
   const insights = getWeeklyInsights(moodEntries);
 
   const prompts = [
-    "¿Qué te está drenando la energía hoy?",
-    "¿Cuáles fueron tus 'main character moments' esta semana?",
-    "Escribe 3 cosas que amas de ti misma."
+    "Chaparrita, ¿qué te está drenando la energía hoy?",
+    "Mi estrellita, ¿cuáles fueron tus 'main character moments'?",
+    "Ojitos preciosos, escribe 3 cosas que amas de ti misma.",
+    "Mi niña hermosa, ¿qué necesitas soltar hoy?",
+    "Chaparrita, ¿qué te hizo sonreír hoy aunque sea tantito?",
   ];
 
   // --- Handlers ---
   const handleUnlock = (e: React.ChangeEvent<HTMLInputElement>) => {
     const val = e.target.value;
     setPin(val);
-    if (val === '0000') {
+    const savedPin = localStorage.getItem('profile_pin') || '0000';
+    if (val === savedPin) {
       setIsLocked(false);
     }
   };
@@ -71,6 +75,10 @@ export function MyMind() {
     });
 
     setQuickThought('');
+  };
+
+  const handleDeleteJournal = async (id: number) => {
+    await db.journalEntries.delete(id);
   };
 
   const handleSaveMood = async () => {
@@ -117,8 +125,8 @@ export function MyMind() {
           <div className={styles.lockIconBox}>
             <Lock size={40} className={styles.lockIcon} />
           </div>
-          <h1 className="serif-text">My Mind</h1>
-          <p className={styles.lockSubtitle}>Tu espacio íntimo y seguro. Usa FaceID, Huella o tu PIN.</p>
+          <h1 className="serif-text">Mi Mind 🔒</h1>
+          <p className={styles.lockSubtitle}>Tu espacio secreto y seguro, chaparrita. Solo tú puedes entrar aquí.</p>
           <input 
             type="password" 
             maxLength={4}
@@ -136,8 +144,8 @@ export function MyMind() {
     <div className={styles.container}>
       <header className={styles.header}>
         <div className={styles.titleBox}>
-          <h1 className="serif-text">My Mind</h1>
-          <p className={styles.subtitle}><Unlock size={14} style={{display:'inline'}}/> Desbloqueado y seguro.</p>
+          <h1 className="serif-text">Mi Mind ✨</h1>
+          <p className={styles.subtitle}><Unlock size={14} style={{display:'inline'}}/> Bienvenida, mi estrellita. Este es tu espacio.</p>
         </div>
       </header>
 
@@ -190,6 +198,17 @@ export function MyMind() {
               >
                 Registrar Mood
               </button>
+            </div>
+          </section>
+
+          {/* MOOD HISTORY CHART */}
+          <section className={styles.section}>
+            <h2 className={styles.sectionTitle}>
+              <TrendingUp size={18} className={styles.sectionIcon} />
+              Tendencia — 7 días
+            </h2>
+            <div className={`glass-panel ${styles.insightsCard}`}>
+              <MoodHistoryChart entries={moodEntries} />
             </div>
           </section>
 
@@ -269,7 +288,18 @@ export function MyMind() {
                 <div key={entry.id} className={`glass-panel ${styles.entryCard} hover-lift`}>
                   <div className={styles.entryHeader}>
                     <h3 className={styles.entryTitle}>{entry.title}</h3>
-                    <span className={styles.entryDate}>{entry.date}</span>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                      <span className={styles.entryDate}>{entry.date}</span>
+                      <button
+                        onClick={() => handleDeleteJournal(entry.id!)}
+                        style={{ color: 'var(--text-secondary)', opacity: 0.4, display: 'flex', transition: 'opacity 0.2s' }}
+                        onMouseEnter={e => (e.currentTarget.style.opacity = '1')}
+                        onMouseLeave={e => (e.currentTarget.style.opacity = '0.4')}
+                        title="Borrar entrada"
+                      >
+                        <Trash2 size={14} />
+                      </button>
+                    </div>
                   </div>
                   <p className={styles.entryPreview}>{entry.preview}</p>
                   <div className={styles.entryTags}>

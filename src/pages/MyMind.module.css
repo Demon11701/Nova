@@ -1,8 +1,10 @@
 .container {
-  padding: 24px 24px 100px 24px; /* Padding for bottom nav */
+  padding: 24px 24px 100px 24px;
   display: flex;
   flex-direction: column;
-  gap: 48px; /* Large space for air */
+  gap: 48px;
+  overflow-x: hidden; /* prevent any child from bleeding out */
+  max-width: 100%;
 }
 
 .header {
@@ -119,6 +121,15 @@
     display: grid;
     grid-template-columns: 1fr 2fr;
     gap: 48px;
+    /* Critical: prevent columns from overflowing their grid tracks */
+    overflow: hidden;
+  }
+
+  /* Each direct child of the grid must have min-width:0 so the browser
+     doesn't let content define the column width, causing overflow */
+  .contentGrid > * {
+    min-width: 0;
+    overflow: hidden;
   }
 }
 
@@ -126,6 +137,8 @@
   display: flex;
   flex-direction: column;
   gap: 24px;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .sectionHeader {
@@ -263,8 +276,9 @@
 .lockScreen {
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  margin-top: -80px; /* offset for nav */
+  min-height: calc(100vh - 80px);
+  padding-top: 0;
+  gap: 0;
 }
 
 .lockBox {
@@ -286,9 +300,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-sm), 0 0 0 8px rgba(193, 165, 148, 0.12);
   color: var(--accent-dark-brown);
   margin-bottom: 8px;
+  animation: lockRing 3s ease-in-out infinite;
+}
+
+@keyframes lockRing {
+  0%, 100% { box-shadow: var(--shadow-sm), 0 0 0 8px rgba(193, 165, 148, 0.12); }
+  50% { box-shadow: var(--shadow-sm), 0 0 0 14px rgba(193, 165, 148, 0.06); }
 }
 
 .lockSubtitle {
@@ -319,6 +339,8 @@
   display: flex;
   flex-direction: column;
   gap: 48px;
+  min-width: 0; /* required for grid children to respect their track size */
+  overflow: hidden;
 }
 
 .moodCard {
@@ -391,10 +413,14 @@
   gap: 12px;
   overflow-x: auto;
   padding-bottom: 12px;
+  /* Prevent horizontal overflow from escaping the column */
+  max-width: 100%;
+  min-width: 0;
 }
 
 .promptPill {
   white-space: nowrap;
+  flex-shrink: 0; /* pills keep their size but don't expand the container */
   padding: 10px 20px;
   border-radius: var(--radius-full);
   background: var(--bg-secondary);
